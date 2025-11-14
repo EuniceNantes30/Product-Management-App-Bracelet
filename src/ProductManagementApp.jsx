@@ -21,6 +21,7 @@ const defaultProducts = [
     description: "Rose gold toned wraparound bracelet.",
     specs: "8k Rose Gold · Adjustable · Lightweight",
   },
+
   {
     id: "b2",
     name: "Charriol Gold Bangle",
@@ -33,67 +34,10 @@ const defaultProducts = [
     description: "Sleek 18k gold bangle with Celtic cable bangle.",
     specs: "18k Gold · Solid Build · Polished",
   },
+
   {
     id: "b3",
-    name: "Celeste Gold Charm Bracelet",
-    category: "Gold",
-    image:
-      "https://shopultimategifts.com/cdn/shop/products/Celeste_Delicate_Charm_Bracelet_Overhead_530x@2x.webp?v=1675267669",
-    price: 5200,
-    quantity: 6,
-    rating: 4.7,
-    description: "Stylish charm bracelet with mini pendants for elegance.",
-    specs: "18k Gold · Adjustable · Charm Design",
-  },
-  {
-    id: "b4",
-    name: "Luna Gold Link Bracelet",
-    category: "Gold",
-    image:
-      "https://cdn.oakandluna.com/digital-asset/products/the-showstopper-link-bracelet-gold-plated-1.jpg",
-    price: 4800,
-    quantity: 3,
-    rating: 4.6,
-    description: "Classic linked bracelet with a modern clasp finish.",
-    specs: "18k Gold · Link Chain · Clasp Lock",
-  },
-  {
-    id: "b5",
-    name: "Bracelet Ancient Silver Men",
-    category: "Silver",
-    image: "https://m.media-amazon.com/images/I/61EVAuvRA5L._AC_SY575_.jpg",
-    price: 3100,
-    quantity: 8,
-    rating: 4.8,
-    description: "Curb Chain Chain Bracelet for Men Ancient Silver.",
-    specs: "925 Silver · Adjustable · Hypoallergenic",
-  },
-  {
-    id: "b6",
-    name: "Opal Silver Link Bracelet",
-    category: "Silver",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSe5mnt3ZTLZX0nnOVOY44wqiJwh0_vf6l1Iw&s",
-    price: 3400,
-    quantity: 7,
-    rating: 4.7,
-    description: "Intricate silver links with subtle gemstone detailing.",
-    specs: "925 Silver · Gemstone Accent · Adjustable",
-  },
-  {
-    id: "b7",
-    name: "Ethereal Silver Bead Bracelet",
-    category: "Silver",
-    image:
-      "https://i.pinimg.com/736x/ba/59/72/ba597255851537290b9222d51c4a9e52.jpg",
-    price: 2950,
-    quantity: 5,
-    rating: 4.6,
-    description: "Minimalist silver bead bracelet for an elegant touch.",
-    specs: "925 Silver · Bead Design · Lightweight",
-  },
-  {
-    id: "b8",
+    
     name: "Byzantine Chain Bracelet with S-Hook Clasp in ",
     category: "Silver",
     image:
@@ -104,19 +48,7 @@ const defaultProducts = [
     description: "Rhodium plated for tarnish guard and beautiful shine.",
     specs: "925 Silver · Curb Chain · Polished",
   },
-  {
-    id: "b9",
-    name: "Rose Gold Infinity Bracelet",
-    category: "Rose Gold",
-    image:
-      "https://cdn.eternz.com/thumbnails/products/Rachiva84lot0926-2_609e2699_thumbnail_1024.jpg",
-    price: 5400,
-    quantity: 4,
-    rating: 4.9,
-    description:
-      "Elegant rose gold infinity bracelet symbolizing love and connection.",
-    specs: "18k Rose Gold · Adjustable · Symbol Design",
-  },
+
 ];
 
 export default function ProductManagementApp() {
@@ -377,14 +309,14 @@ function ProductDetailView({ products, updateQuantity, addToCart, cart }) {
 function AddProductView({ onAdd }) {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    Name: "",
-    Category: "",
-    Image: "",
-    Price: "",
-    Quantity: "",
-    Rating: "",
-    Description: "",
-    Specs: "",
+    name: "",
+    category: "",
+    image: "",
+    price: "",
+    quantity: "",
+    rating: "",
+    description: "",
+    specs: "",
   });
   const [error, setError] = useState("");
 
@@ -393,14 +325,18 @@ function AddProductView({ onAdd }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     for (const key in form)
       if (!form[key]) return setError(`${key} is required`);
+
     onAdd({
       ...form,
       id: `b_${Date.now()}`,
-      price: +form.price,
-      quantity: +form.quantity,
+      price: Number(form.price),
+      quantity: Number(form.quantity),
+      rating: Number(form.rating),
     });
+
     navigate("/");
   };
 
@@ -409,14 +345,14 @@ function AddProductView({ onAdd }) {
       <h2>Add New Bracelet</h2>
       <form onSubmit={handleSubmit}>
         {[
-          "Name",
-          "Category",
-          "Image",
-          "Price",
-          "Quantity",
-          "Rating",
-          "Description",
-          "Specs",
+          "name",
+          "category",
+          "image",
+          "price",
+          "quantity",
+          "rating",
+          "description",
+          "specs",
         ].map((key) => (
           <div key={key}>
             <label>{key}</label>
@@ -428,7 +364,9 @@ function AddProductView({ onAdd }) {
             />
           </div>
         ))}
+
         {error && <p className="error-text">{error}</p>}
+
         <div style={{ display: "flex", gap: "10px", marginTop: "10px" }}>
           <button type="submit" className="btn-primary">
             Add
@@ -445,6 +383,7 @@ function AddProductView({ onAdd }) {
     </div>
   );
 }
+
 
 function CartView({ cart, updateCartQuantity, cartTotal }) {
   const navigate = useNavigate();
